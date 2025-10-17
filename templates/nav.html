@@ -1,0 +1,95 @@
+```html
+{% extends 'dammi.html' %}
+{% load static %}
+{% block nav %}
+<style>
+  /* Multi-color glowing effect animation */
+  @keyframes glowShift {
+    0%   { box-shadow: 0 0 15px #00ffff; }
+    25%  { box-shadow: 0 0 15px #ff00ff; }
+    50%  { box-shadow: 0 0 15px #00ff6a; }
+    75%  { box-shadow: 0 0 15px #ff9900; }
+    100% { box-shadow: 0 0 15px #00ffff; }
+  }
+
+  .navbar-glow {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(6px);
+    animation: glowShift 6s linear infinite;
+    transition: all 0.4s ease;
+  }
+
+  .navbar-glow .nav-link {
+    color: #fff !important;
+    position: relative;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+  }
+
+  .navbar-glow .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, cyan, magenta, orange, lime);
+    transition: width 0.4s ease;
+  }
+
+  .navbar-glow .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .navbar-glow .nav-link:hover {
+    color: #00ffff !important;
+    text-shadow: 0 0 8px #00ffff, 0 0 16px #ff00ff;
+  }
+
+  .navbar-glow .navbar-brand span {
+    background: linear-gradient(90deg, cyan, magenta, orange, lime);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: hueRotate 6s linear infinite;
+  }
+
+  .navbar-glow img {
+    animation: glowShift 6s linear infinite;
+    border-radius: 50%;
+  }
+
+  @keyframes hueRotate {
+    0%   { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-glow">
+  <div class="container-fluid">
+    
+    <!-- Brand Logo and Name -->
+    <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+      <img src="{% static 'img/logo.png' %}" alt="Logo" class="me-2" height="60" width="60">
+      <span class="fw-bold fs-5">EPITYCHIS INFO LAB.PVT</span>
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu Items -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#body">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="#what_we_are">WHAT WE ARE</a></li>
+        <li class="nav-item"><a class="nav-link" href="#we_are_into">WE ARE INTO</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'ourprojects' %}">OUR PROJECTS</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'careers' %}">CAREERS</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">CONTACT</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+{% endblock %}
+```
